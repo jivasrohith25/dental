@@ -54,7 +54,8 @@
   .day.on b{color:#fff}
   .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
   .time{border:1px solid var(--line);border-radius:10px;padding:9px 0;text-align:center;font-size:14px;font-weight:600}
-  .time.off{color:#b8c3cc;text-decoration:line-through}
+  .time.off{color:#b8c3cc;text-decoration:line-through;cursor:not-allowed}
+  .day,.time:not(.off){cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
   .time.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
   .slot .btn{width:100%}
   .remind{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
@@ -171,7 +172,7 @@
         <div class="time off">10:00</div><div class="time">11:30</div><div class="time on">4:30</div>
         <div class="time">5:30</div><div class="time off">6:30</div><div class="time">7:30</div>
       </div>
-      <a class="btn btn-main" data-book>Confirm 4:30 PM slot</a>
+      <a class="btn btn-main" data-book id="confirmBtn">Confirm 4:30 PM slot</a>
       <div class="remind"><i></i>You'll get a WhatsApp reminder 1 day before</div>
     </div>
   </div>
@@ -299,8 +300,21 @@
   for (let i = 0, t = new Date(); days.children.length < 4; i++) {
     const x = new Date(t); x.setDate(t.getDate() + i);
     if (x.getDay() === 0) continue;
-    days.insertAdjacentHTML('beforeend', `<div class="day${days.children.length === 1 ? ' on' : ''}">${names[x.getDay()]}<b>${x.getDate()}</b></div>`);
+    const iso = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    days.insertAdjacentHTML('beforeend', `<div data-iso="${iso}" data-name="${names[x.getDay()]} ${x.getDate()}" class="day${days.children.length === 1 ? ' on' : ''}">${names[x.getDay()]}<b>${x.getDate()}</b></div>`);
   }
+  // Tap a day and a time: the confirm button and the WhatsApp demo use what was picked.
+  const pick = (sel, el) => { document.querySelectorAll(sel).forEach(e => e.classList.remove('on')); el.classList.add('on'); updateBooking(); };
+  days.querySelectorAll('.day').forEach(el => el.onclick = () => pick('.day', el));
+  document.querySelectorAll('.time:not(.off)').forEach(el => el.onclick = () => pick('.time', el));
+  function updateBooking() {
+    const day = document.querySelector('.day.on'), t = document.querySelector('.time.on').textContent;
+    const time = t + (['10:00', '11:30'].includes(t) ? ' AM' : ' PM');
+    bq.set('t', time); bq.set('d', day.dataset.iso);
+    document.querySelectorAll('[data-book]').forEach(a => a.href = 'automation.html?' + bq.toString());
+    document.getElementById('confirmBtn').textContent = 'Confirm ' + day.dataset.name + ', ' + time;
+  }
+  updateBooking();
 </script>
 </body>
 </html>

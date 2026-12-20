@@ -14,7 +14,8 @@
            radial-gradient(1200px 500px at 85% -10%, #d8f5e6 0%, transparent 60%),
            radial-gradient(900px 400px at -10% 10%, #e6f1ff 0%, transparent 55%), var(--bg);
          -webkit-font-smoothing:antialiased; }
-  .top { max-width:1080px; margin:0 auto; padding:18px 20px 0; display:flex; align-items:center; justify-content:space-between; }
+  .top { max-width:1080px; margin:0 auto; padding:18px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .back { background:#10243a; color:#fff; padding:8px 14px; border-radius:999px; font-weight:600; font-size:13px; text-decoration:none; white-space:nowrap; }
   .logo { display:flex; align-items:center; gap:9px; font-weight:800; font-size:18px; color:var(--brand); letter-spacing:-.2px; }
   .logo i { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#25d366,#0b5d50); display:grid; place-items:center;
             color:#fff; font-style:normal; font-size:16px; box-shadow:0 4px 12px rgba(11,93,80,.3); }
@@ -24,7 +25,11 @@
   @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0,1fr); padding:16px 12px 32px; gap:26px; }
                               .phone { height: 600px; } h1 { font-size:28px !important; } .pill{display:none}
                               .pitch, .side { min-width:0; } .side { position:static; }
-                              .stats { gap:7px; } .stat { padding:10px; } .stat b { font-size:17px; } .stat span { font-size:11.5px; } }
+                              .stats { gap:7px; } .stat { padding:10px; } .stat b { font-size:17px; } .stat span { font-size:11.5px; }
+                              /* Phone first on mobile, and only the essentials */
+                              .side { order:-1; } .phone { height:min(600px, 78vh); border-width:8px; border-radius:30px; }
+                              .lead, .stats, .points, .caption, footer { display:none; }
+                              h1 { font-size:23px !important; margin:10px 0 12px; } .top { padding:12px 12px 0; } }
   .eyebrow { display:inline-flex; gap:6px; align-items:center; font-size:12.5px; font-weight:600; color:#0a6b3d; background:#d9f7e7;
              padding:5px 11px; border-radius:99px; }
   .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px #bbf0d2; }
@@ -68,12 +73,13 @@
   .bar .sub { font-size:12px; opacity:.8; }
   .tick { width:15px; height:15px; border-radius:50%; background:#25d366; display:inline-grid; place-items:center; font-size:10px; color:#fff; }
   .tabs { display:flex; gap:6px; padding:8px; background:#f0f2f5; border-bottom:1px solid #e3e7ea; overflow-x:auto; }
-  .tabs button { flex:1; min-width:0; white-space:nowrap; background:#fff; border:1px solid #dfe5e7; color:#3b4a54; padding:7px 8px; font-size:12.5px;
+  .tabs button { flex:1 0 auto; white-space:nowrap; background:#fff; border:1px solid #dfe5e7; color:#3b4a54; padding:7px 8px; font-size:12.5px;
                  cursor:pointer; border-radius:99px; font-family:inherit; font-weight:500; transition:all .15s; }
   .tabs button.on { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600; }
   .chat { flex:1; background-color:var(--chat);
           background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size:14px 14px;
           overflow-y:auto; padding:14px 10px; display:flex; flex-direction:column; gap:8px; }
+  .chat > * { flex-shrink:0; } /* stop bubbles squashing into each other */
   .day { align-self:center; background:#fff; color:var(--muted); font-size:11.5px; padding:4px 10px; border-radius:7px; box-shadow:0 1px .5px rgba(0,0,0,.1); }
   .msg { max-width: 86%; background:#fff; border-radius:9px; border-top-left-radius:2px; padding:7px 9px 18px; font-size:14.2px; line-height:1.4;
          white-space:pre-wrap; position:relative; box-shadow:0 1px .5px rgba(0,0,0,.13); word-wrap: break-word; animation:pop .25s ease-out; }
@@ -165,7 +171,7 @@ const T = {"cp_appt_reminder": {"body": {"en": "Hello {{1}}, this is a reminder 
 const R = {"en": {"confirm": "Thank you, {name}! Your appointment is confirmed. See you then.", "reschedule": "No problem, {name}. {clinic} will call you shortly to fix a new time.", "book": "Great, {name}! {clinic} will call you soon to book your visit.", "notnow": "Okay, no problem. Take care!", "stop": "Done. You will not receive any more messages from {clinic}.", "other": "Thank you for your message. For anything urgent, please call {clinic} on {phone}."}, "hi": {"confirm": "धन्यवाद {name}! आपका अपॉइंटमेंट कन्फर्म हो गया है।", "reschedule": "कोई बात नहीं {name}। {clinic} आपको नया समय तय करने के लिए जल्द कॉल करेगा।", "book": "बहुत बढ़िया {name}! {clinic} आपको विज़िट बुक करने के लिए जल्द कॉल करेगा।", "notnow": "ठीक है, कोई बात नहीं। अपना ख्याल रखें!", "stop": "ठीक है। अब आपको {clinic} से कोई संदेश नहीं मिलेगा।", "other": "आपके संदेश के लिए धन्यवाद। ज़रूरी काम के लिए कृपया {clinic} को {phone} पर कॉल करें।"}, "ta": {"confirm": "நன்றி {name}! உங்கள் அப்பாயின்ட்மென்ட் உறுதி செய்யப்பட்டது.", "reschedule": "பரவாயில்லை {name}. புதிய நேரத்தை முடிவு செய்ய {clinic} விரைவில் உங்களை அழைக்கும்.", "book": "நல்லது {name}! உங்கள் வருகையைப் பதிவு செய்ய {clinic} விரைவில் உங்களை அழைக்கும்.", "notnow": "சரி, பரவாயில்லை. உடல்நலத்தைக் கவனித்துக் கொள்ளுங்கள்!", "stop": "சரி. இனி {clinic}-இலிருந்து உங்களுக்கு எந்தச் செய்தியும் வராது.", "other": "உங்கள் செய்திக்கு நன்றி. அவசரத் தேவைக்கு {clinic}-ஐ {phone} என்ற எண்ணில் அழைக்கவும்."}};
 const $ = id => document.getElementById(id);
 const TABS = [["reminder","Reminder"],["recall","Recall"],["review","Review"],["report","Owner report"]];
-let tab = "reminder";
+let tab = "reminder", apptDate = null;
 
 function render(name, lang, params){
   const t = T[name]; const body = (t.body[lang] || t.body.en);
@@ -220,7 +226,7 @@ function draw(){
   const btn = name => (T[name].buttons[s.lang]||T[name].buttons.en||[]);
   if(tab==="reminder"){
     const tom = {hi:"कल", ta:"நாளை"}[s.lang] || "tomorrow";
-    const day = s.lang!=="en" ? tom : `${tom}, ${new Date(Date.now()+864e5).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}`;
+    const day = s.lang!=="en" ? tom : `${tom}, ${(apptDate||new Date(Date.now()+864e5)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}`;
     $("barsub").textContent="Sent the evening before";
     $("chat").insertAdjacentHTML("beforeend",'<div class="day">Yesterday, 6:00 PM</div>'); clock="6:00 PM";
     bubble(linkify(render("cp_appt_reminder", s.lang, [first, s.clinic, day, locTime(s.time, s.lang)])));
@@ -252,8 +258,9 @@ if(!$("cta").getAttribute("href").startsWith("http")) document.querySelector(".c
  if(q.get("p")){let d=q.get("p").replace(/\D/g,"").replace(/^0/,""); if(d.length===10) d="91"+d; $("phone").value="+"+d.slice(0,2)+" "+d.slice(2,7)+" "+d.slice(7);}
  if(["en","ta"].includes(q.get("l"))) $("lang").value=q.get("l");
  if(q.get("site")){const b=document.createElement("a"); b.href="index.html"+location.search; b.textContent="\u2190 Back to website";
-  b.style.cssText="position:fixed;left:14px;top:14px;z-index:99;background:#10243a;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px system-ui;text-decoration:none";
-  document.body.appendChild(b);}}
+  b.className="back"; document.querySelector(".pill").replaceWith(b);}
+ if(q.get("t")) $("time").value=q.get("t");
+ if(/^\d{4}-\d\d-\d\d$/.test(q.get("d")||"")) apptDate=new Date(q.get("d")+"T12:00");}
 draw();
 </script>
 </body>
