@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Clinic</title>
+<style>
+  :root{
+    --ink:#0f2233; --muted:#5d6e7e; --line:#e4eaef; --bg:#f7fafb; --card:#fff;
+    --brand:#0b7a75; --brand-dark:#075c58; --brand-soft:#e3f3f1; --accent:#f4a340; --wa:#1fa855;
+    --r:16px; --shadow:0 10px 30px rgba(15,34,51,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .demo-bar{background:var(--ink);color:#dbe6ef;font-size:13px;text-align:center;padding:8px 14px}
+  .demo-bar b{color:#fff}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;min-width:0}
+  .logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#13a39b);display:grid;place-items:center;flex:none}
+  nav{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-main{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(11,122,117,.28)}
+  .btn-main:hover{background:var(--brand-dark)}
+  .btn-ghost{background:#fff;border:1px solid var(--line)}
+  header .btn{padding:10px 16px;font-size:14px}
+
+  .hero{position:relative;overflow:hidden;padding:64px 0 72px;background:radial-gradient(900px 400px at 85% 10%,#d4efec 0%,transparent 60%),linear-gradient(180deg,#f1f8f7,var(--bg))}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;box-shadow:var(--shadow);margin-bottom:22px}
+  .stars{color:var(--accent);letter-spacing:1px}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .lead{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .trust{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .trust div{font-size:14px;color:var(--muted)}
+  .trust b{display:block;font-size:24px;color:var(--ink)}
+
+  .slot{background:#fff;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(15,34,51,.14);border:1px solid var(--line)}
+  .slot h3{font-size:17px;margin-bottom:4px}
+  .slot .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .day{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--muted)}
+  .day b{display:block;font-size:17px;color:var(--ink)}
+  .day.on{background:var(--brand);border-color:var(--brand);color:#d9f1ef}
+  .day.on b{color:#fff}
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .time{border:1px solid var(--line);border-radius:10px;padding:9px 0;text-align:center;font-size:14px;font-weight:600}
+  .time.off{color:#b8c3cc;text-decoration:line-through}
+  .time.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .slot .btn{width:100%}
+  .remind{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .remind i{width:8px;height:8px;border-radius:50%;background:var(--wa);flex:none}
+
+  section{padding:76px 0}
+  .head{max-width:620px;margin-bottom:38px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+  h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+  .head p{color:var(--muted);font-size:17px}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:box-shadow .2s,transform .2s}
+  .svc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .ico{width:46px;height:46px;border-radius:13px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:16px}
+  .svc h3{font-size:18px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc .price{margin-top:14px;font-weight:700;font-size:15px}
+  .svc .price span{color:var(--muted);font-weight:500;font-size:13px}
+
+  .auto{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .auto .eyebrow{color:#7fd8cf}
+  .auto p{color:#b6c6d4;font-size:17px;margin-bottom:22px}
+  .auto ul{list-style:none;margin-bottom:28px}
+  .auto li{padding:7px 0 7px 30px;position:relative;color:#e1eaf1}
+  .auto li:before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:50%;background:var(--wa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+  .phone{background:#e9e1d7;border-radius:26px;padding:16px;max-width:340px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .phone .top{background:#075e54;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;margin-bottom:12px}
+  .phone .top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+  .msg{background:#fff;color:var(--ink);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;margin-bottom:8px;max-width:88%}
+  .msg.me{background:#d9fdd3;margin-left:auto;border-radius:14px 4px 14px 14px}
+  .msg .t{display:block;text-align:right;font-size:11px;color:#8a99a6;margin-top:2px}
+  .quick{display:flex;gap:6px;margin-bottom:8px}
+  .quick span{flex:1;background:#fff;color:#0b7aa5;text-align:center;border-radius:10px;padding:7px 0;font-size:13px;font-weight:600}
+
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why div{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+  .why b{display:block;font-size:16px;margin:12px 0 4px}
+  .why span{color:var(--muted);font-size:14px}
+
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .rev p{font-size:16px;margin:10px 0 16px}
+  .rev .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .rev .av{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700}
+  .note{font-size:13px;color:var(--muted);margin-top:16px;font-style:italic}
+
+  .visit{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}
+  td{padding:10px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;color:var(--muted)}
+  iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--r)}
+
+  .final{text-align:center;background:linear-gradient(135deg,var(--brand),#13a39b);color:#fff;border-radius:28px;padding:56px 24px}
+  .final p{color:#d8f2ef;font-size:17px;margin:8px 0 26px}
+  .final .btn{background:#fff;color:var(--brand)}
+
+  footer{padding:34px 0 100px;text-align:center;color:var(--muted);font-size:14px}
+  .float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;box-shadow:0 10px 26px rgba(31,168,85,.4)}
+
+  @media (max-width:900px){
+    nav{display:none}
+    .hero .wrap,.auto,.visit{grid-template-columns:1fr}
+    .services,.reviews{grid-template-columns:1fr 1fr}
+    .why{grid-template-columns:1fr 1fr}
+    .auto{padding:36px 24px}
+  }
+  @media (max-width:560px){
+    .services,.reviews,.why{grid-template-columns:1fr}
+    header .btn-ghost{display:none}
+    section{padding:56px 0}
+    .hero{padding:44px 0 56px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar">Sample website made for <b data-f="name"></b>. The final version uses your photos, prices and real reviews.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c-2-1.3-5-1.6-6.6.4C3.6 5.6 4.3 9 5.3 11.6c.8 2.2 1 4.6 1.5 6.9.3 1.5.8 2.5 1.7 2.5 1.4 0 1.6-2.3 2-4 .3-1.2.8-2 1.5-2s1.2.8 1.5 2c.4 1.7.6 4 2 4 .9 0 1.4-1 1.7-2.5.5-2.3.7-4.7 1.5-6.9 1-2.6 1.7-6-.1-8.2C17 1.4 14 1.7 12 3z"/></svg></div><span data-f="name"></span></a>
+    <nav><a href="#treatments">Treatments</a><a href="#reminders">Reminders</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a></nav>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-ghost" data-tel>Call</a>
+      <a class="btn btn-main" data-book>Book appointment</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="stars">★★★★★</span><b data-f="rating"></b> on Google · <span data-f="reviews"></span> reviews</div>
+      <h1>Healthy smiles,<br><em>gentle care</em> in <span data-f="area"></span>.</h1>
+      <p class="lead">Check-ups, cleaning, root canal, braces and implants, explained clearly and priced honestly. Pick a slot and get a WhatsApp reminder before your visit.</p>
+      <div class="cta">
+        <a class="btn btn-main" data-book>Book appointment</a>
+        <a class="btn btn-ghost" data-tel>Call <span data-f="phoneShow"></span></a>
+      </div>
+      <div class="trust">
+        <div><b data-f="rating"></b>Google rating</div>
+        <div><b><span data-f="reviews"></span>+</b>Happy patients</div>
+        <div><b>6 days</b>Open every week</div>
+      </div>
+    </div>
+
+    <div class="slot">
+      <h3>Book your visit</h3>
+      <div class="sub">Choose a time. Confirmation on WhatsApp.</div>
+      <div class="days" id="days"></div>
+      <div class="times">
+        <div class="time off">10:00</div><div class="time">11:30</div><div class="time on">4:30</div>
+        <div class="time">5:30</div><div class="time off">6:30</div><div class="time">7:30</div>
+      </div>
+      <a class="btn btn-main" data-book>Confirm 4:30 PM slot</a>
+      <div class="remind"><i></i>You'll get a WhatsApp reminder 1 day before</div>
+    </div>
+  </div>
+</div>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Treatments</div><h2>Everything for your teeth, in one clinic</h2><p>Clear starting prices. We explain the plan before we begin.</p></div>
+    <div class="services">
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Check-up &amp; consultation</h3><p>Full examination and a treatment plan you understand.</p><div class="price">₹200 <span>onwards</span></div></div>
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><h3>Cleaning &amp; whitening</h3><p>Remove stains and tartar and protect your gums.</p><div class="price">₹800 <span>onwards</span></div></div>
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M12 2v20M5 9h14"/></svg></div><h3>Root canal treatment</h3><p>Single-sitting RCT with modern rotary instruments.</p><div class="price">₹3,500 <span>onwards</span></div></div>
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M3 12h18M6 8v8M10 8v8M14 8v8M18 8v8"/></svg></div><h3>Braces &amp; aligners</h3><p>Metal, ceramic and clear aligners for all ages.</p><div class="price">₹25,000 <span>onwards</span></div></div>
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M12 2v6M9 8h6l-1 6h-4zM10 14l-1 8M14 14l1 8"/></svg></div><h3>Dental implants</h3><p>Permanent, natural-looking replacement for missing teeth.</p><div class="price">₹20,000 <span>onwards</span></div></div>
+      <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><h3>Kids' dentistry</h3><p>Friendly, patient care so children aren't scared.</p><div class="price">₹300 <span>onwards</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reminders" style="padding-top:0">
+  <div class="wrap">
+    <div class="auto">
+      <div>
+        <div class="eyebrow">Automatic WhatsApp reminders</div>
+        <h2>Patients never forget their appointment</h2>
+        <p>Every patient gets a reminder on WhatsApp and can confirm or reschedule with one tap. The clinic's day stays full, without staff making calls.</p>
+        <ul>
+          <li>Reminder the day before and 2 hours before</li>
+          <li>Confirm or reschedule with one tap</li>
+          <li>Ask for a Google review after the visit</li>
+          <li>Weekly report of visits, no-shows and new reviews</li>
+        </ul>
+        <a class="btn btn-main" data-book>See it in action →</a>
+      </div>
+      <div class="phone">
+        <div class="top"><span data-f="name"></span><small>Business account</small></div>
+        <div class="msg">Hi Priya 👋 Reminder: your appointment at <b data-f="name"></b> is tomorrow at 4:30 PM.<span class="t">10:02</span></div>
+        <div class="quick"><span>✅ Confirm</span><span>🔁 Reschedule</span></div>
+        <div class="msg me">✅ Confirm<span class="t">10:05 ✓✓</span></div>
+        <div class="msg">Thank you! See you tomorrow at 4:30 PM 😊<span class="t">10:05</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Why us</div><h2>Why families trust us</h2></div>
+    <div class="why">
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M20 12c0 5-8 10-8 10S4 17 4 12a8 8 0 0 1 16 0z"/></svg><b>Painless treatment</b><span>Gentle techniques and modern anaesthesia.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><b>Sterilised instruments</b><span>Autoclave-sterilised for every patient.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Little waiting</b><span>Book a slot and walk straight in.</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7a75" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><b>Honest advice</b><span>Only the treatment you actually need.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Reviews</div><h2><span data-f="rating"></span> ★ from <span data-f="reviews"></span> Google reviews</h2></div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span><p>"Very gentle doctor. My root canal was done without any pain."</p><div class="who"><div class="av">P</div>Patient review</div></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>"Clean clinic, and they explained everything before starting. Fair price."</p><div class="who"><div class="av">R</div>Patient review</div></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>"My son was scared, but the doctor made him comfortable."</p><div class="who"><div class="av">S</div>Patient review</div></div>
+    </div>
+    <p class="note">Sample text. The final website shows your real Google reviews.</p>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+  <div class="wrap visit">
+    <div class="box">
+      <div class="eyebrow">Visit us</div>
+      <h2 style="font-size:26px">Timings</h2>
+      <table>
+        <tr><td>Monday – Saturday</td><td>9:30 AM – 1:30 PM</td></tr>
+        <tr><td></td><td>4:30 PM – 8:30 PM</td></tr>
+        <tr><td>Sunday</td><td>By appointment</td></tr>
+      </table>
+      <p><b>Phone:</b> <a data-tel style="color:var(--brand);font-weight:600"><span data-f="phoneShow"></span></a></p>
+      <p style="color:var(--muted);margin-top:6px"><span data-f="area"></span>, Kanyakumari District</p>
+    </div>
+    <iframe id="map" loading="lazy" title="Map"></iframe>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Tooth pain? Don't wait.</h2>
+      <p>Book in under a minute. We'll confirm on WhatsApp.</p>
+      <a class="btn" data-book>Book appointment</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> <span data-f="name"></span> · <span data-f="area"></span></footer>
+
+<a class="float" data-book><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Book on WhatsApp</a>
+
+<script>
+  // Personalise from the link: ?c=Clinic+Name&p=7010197133&r=4.9&n=127&a=Nagercoil
+  const q = new URLSearchParams(location.search);
+  const d = {
+    name: q.get('c') || 'Smile Dental Care',
+    phone: (q.get('p') || '9876543210').replace(/\D/g, ''),
+    rating: q.get('r') || '4.9',
+    reviews: q.get('n') || '150',
+    area: q.get('a') || 'Nagercoil',
+  };
+  if (d.phone.startsWith('0')) d.phone = d.phone.slice(1);
+  if (d.phone.length === 10) d.phone = '91' + d.phone;
+  d.phoneShow = '+' + d.phone.slice(0, 2) + ' ' + d.phone.slice(2, 7) + ' ' + d.phone.slice(7);
+  document.title = d.name + ' | Dentist in ' + d.area;
+  document.querySelectorAll('[data-f]').forEach(el => el.textContent = d[el.dataset.f]);
+  // Booking buttons open the WhatsApp automation demo, with this clinic's details carried over.
+  const bq = new URLSearchParams(location.search); bq.set('site', '1'); if (!bq.get('l')) bq.set('l', 'ta');
+  document.querySelectorAll('[data-book]').forEach(a => a.href = 'automation.html?' + bq.toString());
+  document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:+' + d.phone);
+  document.getElementById('map').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(d.name + ' ' + d.area) + '&output=embed';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if (q.get('demo') === '0') document.getElementById('demoBar').remove();
+  // Next 4 days for the booking card
+  const days = document.getElementById('days'), names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  for (let i = 0, t = new Date(); days.children.length < 4; i++) {
+    const x = new Date(t); x.setDate(t.getDate() + i);
+    if (x.getDay() === 0) continue;
+    days.insertAdjacentHTML('beforeend', `<div class="day${days.children.length === 1 ? ' on' : ''}">${names[x.getDay()]}<b>${x.getDate()}</b></div>`);
+  }
+</script>
+</body>
+</html>
