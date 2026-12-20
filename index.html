@@ -50,13 +50,15 @@
   .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
   .day{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--muted)}
   .day b{display:block;font-size:17px;color:var(--ink)}
-  .day.on{background:var(--brand);border-color:var(--brand);color:#d9f1ef}
+  .day.on,button.day.on{background:var(--brand);border-color:var(--brand);color:#d9f1ef}
   .day.on b{color:#fff}
   .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
   .time{border:1px solid var(--line);border-radius:10px;padding:9px 0;text-align:center;font-size:14px;font-weight:600}
   .time.off{color:#b8c3cc;text-decoration:line-through;cursor:not-allowed}
+  button.day,button.time{font:inherit;background:#fff;color:inherit;width:100%;touch-action:manipulation}
   .day,.time:not(.off){cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-  .time.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .time.on,button.time.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .day.on b{color:#fff} button.day.on{color:#d9f1ef}
   .slot .btn{width:100%}
   .remind{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
   .remind i{width:8px;height:8px;border-radius:50%;background:var(--wa);flex:none}
@@ -169,8 +171,8 @@
       <div class="sub">Choose a time. Confirmation on WhatsApp.</div>
       <div class="days" id="days"></div>
       <div class="times">
-        <div class="time off">10:00</div><div class="time">11:30</div><div class="time on">4:30</div>
-        <div class="time">5:30</div><div class="time off">6:30</div><div class="time">7:30</div>
+        <button type="button" class="time off" disabled>10:00</button><button type="button" class="time">11:30</button><button type="button" class="time on">4:30</button>
+        <button type="button" class="time">5:30</button><button type="button" class="time off" disabled>6:30</button><button type="button" class="time">7:30</button>
       </div>
       <a class="btn btn-main" data-book id="confirmBtn">Confirm 4:30 PM slot</a>
       <div class="remind"><i></i>You'll get a WhatsApp reminder 1 day before</div>
@@ -301,7 +303,7 @@
     const x = new Date(t); x.setDate(t.getDate() + i);
     if (x.getDay() === 0) continue;
     const iso = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-    days.insertAdjacentHTML('beforeend', `<div data-iso="${iso}" data-name="${names[x.getDay()]} ${x.getDate()}" class="day${days.children.length === 1 ? ' on' : ''}">${names[x.getDay()]}<b>${x.getDate()}</b></div>`);
+    days.insertAdjacentHTML('beforeend', `<button type="button" data-iso="${iso}" data-name="${names[x.getDay()]} ${x.getDate()}" class="day${days.children.length === 1 ? ' on' : ''}">${names[x.getDay()]}<b>${x.getDate()}</b></button>`);
   }
   // Tap a day and a time: the confirm button and the WhatsApp demo use what was picked.
   const pick = (sel, el) => { document.querySelectorAll(sel).forEach(e => e.classList.remove('on')); el.classList.add('on'); updateBooking(); };

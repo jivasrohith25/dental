@@ -130,9 +130,10 @@
             <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option></select></div>
         </div>
         <div class="row">
-          <div><label>Appointment time</label><input id="time" value="4:30 PM"></div>
-          <div><label>Clinic phone</label><input id="phone" value="+91 98765 43210"></div>
+          <div><label>Appointment date</label><input id="date" type="date"></div>
+          <div><label>Appointment time</label><select id="time"></select></div>
         </div>
+        <div><label>Clinic phone</label><input id="phone" value="+91 98765 43210"></div>
       </div>
     </div>
     <ul class="points">
@@ -171,7 +172,12 @@ const T = {"cp_appt_reminder": {"body": {"en": "Hello {{1}}, this is a reminder 
 const R = {"en": {"confirm": "Thank you, {name}! Your appointment is confirmed. See you then.", "reschedule": "No problem, {name}. {clinic} will call you shortly to fix a new time.", "book": "Great, {name}! {clinic} will call you soon to book your visit.", "notnow": "Okay, no problem. Take care!", "stop": "Done. You will not receive any more messages from {clinic}.", "other": "Thank you for your message. For anything urgent, please call {clinic} on {phone}."}, "hi": {"confirm": "धन्यवाद {name}! आपका अपॉइंटमेंट कन्फर्म हो गया है।", "reschedule": "कोई बात नहीं {name}। {clinic} आपको नया समय तय करने के लिए जल्द कॉल करेगा।", "book": "बहुत बढ़िया {name}! {clinic} आपको विज़िट बुक करने के लिए जल्द कॉल करेगा।", "notnow": "ठीक है, कोई बात नहीं। अपना ख्याल रखें!", "stop": "ठीक है। अब आपको {clinic} से कोई संदेश नहीं मिलेगा।", "other": "आपके संदेश के लिए धन्यवाद। ज़रूरी काम के लिए कृपया {clinic} को {phone} पर कॉल करें।"}, "ta": {"confirm": "நன்றி {name}! உங்கள் அப்பாயின்ட்மென்ட் உறுதி செய்யப்பட்டது.", "reschedule": "பரவாயில்லை {name}. புதிய நேரத்தை முடிவு செய்ய {clinic} விரைவில் உங்களை அழைக்கும்.", "book": "நல்லது {name}! உங்கள் வருகையைப் பதிவு செய்ய {clinic} விரைவில் உங்களை அழைக்கும்.", "notnow": "சரி, பரவாயில்லை. உடல்நலத்தைக் கவனித்துக் கொள்ளுங்கள்!", "stop": "சரி. இனி {clinic}-இலிருந்து உங்களுக்கு எந்தச் செய்தியும் வராது.", "other": "உங்கள் செய்திக்கு நன்றி. அவசரத் தேவைக்கு {clinic}-ஐ {phone} என்ற எண்ணில் அழைக்கவும்."}};
 const $ = id => document.getElementById(id);
 const TABS = [["reminder","Reminder"],["recall","Recall"],["review","Review"],["report","Owner report"]];
-let tab = "reminder", apptDate = null;
+let tab = "reminder";
+// Time choices every 30 minutes, 9 AM to 8:30 PM; date defaults to tomorrow.
+for(let m=9*60; m<=20*60+30; m+=30){ const h=Math.floor(m/60), t=((h%12)||12)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM");
+  $("time").add(new Option(t, t, false, t==="4:30 PM")); }
+{const x=new Date(Date.now()+864e5); $("date").value=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+const apptDay = () => $("date").value ? new Date($("date").value+"T12:00") : new Date(Date.now()+864e5);
 
 function render(name, lang, params){
   const t = T[name]; const body = (t.body[lang] || t.body.en);
@@ -226,7 +232,8 @@ function draw(){
   const btn = name => (T[name].buttons[s.lang]||T[name].buttons.en||[]);
   if(tab==="reminder"){
     const tom = {hi:"कल", ta:"நாளை"}[s.lang] || "tomorrow";
-    const day = s.lang!=="en" ? tom : `${tom}, ${(apptDate||new Date(Date.now()+864e5)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}`;
+    const TAM=["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
+    const day = s.lang==="ta" ? `${tom} (${apptDay().getDate()} ${TAM[apptDay().getMonth()]})` : s.lang!=="en" ? tom : `${tom}, ${apptDay().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}`;
     $("barsub").textContent="Sent the evening before";
     $("chat").insertAdjacentHTML("beforeend",'<div class="day">Yesterday, 6:00 PM</div>'); clock="6:00 PM";
     bubble(linkify(render("cp_appt_reminder", s.lang, [first, s.clinic, day, locTime(s.time, s.lang)])));
@@ -251,7 +258,7 @@ function draw(){
   }
 }
 if(!$("cta").getAttribute("href").startsWith("http")) document.querySelector(".cta").style.display="none";
-["clinic","patient","lang","time","phone"].forEach(id=>$(id).addEventListener("input", draw));
+["clinic","patient","lang","date","time","phone"].forEach(id=>{ $(id).addEventListener("input", draw); $(id).addEventListener("change", draw); });
 // Prefill from the link: ?c=Clinic+Name&p=9876543210&l=ta (and site=1 adds a link back to the clinic website demo)
 {const q=new URLSearchParams(location.search);
  if(q.get("c")) $("clinic").value=q.get("c");
@@ -259,8 +266,8 @@ if(!$("cta").getAttribute("href").startsWith("http")) document.querySelector(".c
  if(["en","ta"].includes(q.get("l"))) $("lang").value=q.get("l");
  if(q.get("site")){const b=document.createElement("a"); b.href="index.html"+location.search; b.textContent="\u2190 Back to website";
   b.className="back"; document.querySelector(".pill").replaceWith(b);}
- if(q.get("t")) $("time").value=q.get("t");
- if(/^\d{4}-\d\d-\d\d$/.test(q.get("d")||"")) apptDate=new Date(q.get("d")+"T12:00");}
+ if(q.get("t")){ const t=q.get("t"); if(![...$("time").options].some(o=>o.value===t)) $("time").add(new Option(t,t)); $("time").value=t; }
+ if(/^\d{4}-\d\d-\d\d$/.test(q.get("d")||"")) $("date").value=q.get("d");}
 draw();
 </script>
 </body>
